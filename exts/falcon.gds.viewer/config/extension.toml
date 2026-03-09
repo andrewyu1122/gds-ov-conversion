@@ -1,0 +1,27 @@
+# To load this extension add the PARENT folder to Kit's extension search path:
+#   Correct search path:  …/falcon-gds/exts          (contains falcon.gds.viewer/)
+#   Wrong  search path:   …/falcon-gds/exts/falcon.gds.viewer  (the extension dir itself)
+
+[package]
+version = "1.0.0"
+title = "Falcon GDS Viewer"
+description = "Visualize SKY130 GDSII IC layouts as USD in Omniverse USD Composer"
+category = "Visualization"
+keywords = ["gds", "gdsii", "ic layout", "sky130", "usd", "rtx"]
+authors = ["falcon-gds"]
+
+[dependencies]
+"omni.ui"  = {}
+"omni.usd" = {}
+
+# omni.kit.viewport.utility is used but optional — the extension loads and
+# works without it; RTX toggle simply skips the render-frame request.
+# omni.kit.uiapp is intentionally omitted: USD Composer is itself the app
+# host and listing it as a dependency can cause circular resolution errors.
+
+[[python.module]]
+name = "falcon.gds.viewer"
+
+[settings]
+exts."falcon.gds.viewer".default_gds_path = ""
+exts."falcon.gds.viewer".default_dataset   = "bandgap"
